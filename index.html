@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مزارع للإيجار اليومي 🍃</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        :root {
+            --primary: #1a5f4a;
+            --primary-light: #2d8a6e;
+            --primary-dark: #134a3a;
+            --accent: #e8f5f0;
+            --text: #333;
+            --text-light: #666;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        body {
+            background: #f8faf9;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 50%, #3daa8a 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 100px 20px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '🍃';
+            position: absolute;
+            font-size: 300px;
+            opacity: 0.05;
+            top: -50px;
+            left: -50px;
+            transform: rotate(-15deg);
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* ===== SEARCH BAR ===== */
+        .search-wrapper {
+            max-width: 1100px;
+            margin: -50px auto 50px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-container {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: var(--shadow-hover);
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-btn {
+            background: var(--primary-light);
+            color: var(--white);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1em;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        select, .search-input {
+            padding: 14px 18px;
+            border: 2px solid #e8ecea;
+            border-radius: 12px;
+            flex: 1;
+            min-width: 180px;
+            font-size: 1em;
+            background: var(--white);
+            transition: border-color 0.3s;
+        }
+
+        select:focus, .search-input:focus {
+            outline: none;
+            border-color: var(--primary-light);
+        }
+
+        .search-box {
+            position: relative;
+            flex: 2;
+            min-width: 250px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-light);
+            font-size: 1.1em;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 18px 14px 45px;
+        }
+
+        /* ===== TAGS ===== */
+        .tags-section {
+            max-width: 1100px;
+            margin: 0 auto 40px;
+            padding: 0 20px;
+        }
+
+        .tags {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            border: 2px solid #e0e8e4;
+            padding: 10px 24px;
+            border-radius: 30px;
+            background: var(--white);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tag:hover, .tag.active {
+            background: var(--primary-light);
+            color: var(--white);
+            border-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* ===== STATS ===== */
+        .stats-section {
+            max-width: 900px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.2em;
+            color: var(--primary-light);
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.95em;
+            font-weight: 500;
+        }
+
+        /* ===== FARMS GRID ===== */
+        .farms-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2em;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.1em;
+        }
+
+        .farms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .farm-card {
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .farm-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .farm-image-wrapper {
+            position: relative;
+            height: 260px;
+            overflow: hidden;
+        }
+
+        .farm-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .farm-card:hover .farm-image {
+            transform: scale(1.05);
+        }
+
+        .location-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--primary-light);
+            color: var(--white);
+            padding: 10px 22px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.95em;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 2;
+        }
+
+        .price-tag {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: var(--white);
+            padding: 12px 24px;
+            border-radius: 14px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            font-size: 1.1em;
+        }
+
+        .farm-content {
+            padding: 25px;
+        }
+
+        .farm-title {
+            font-size: 1.4em;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .farm-location {
+            color: var(--text-light);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95em;
+        }
+
+        .farm-location i {
+            color: #e74c3c;
+        }
+
+        .farm-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .feature-tag {
+            background: var(--accent);
+            color: var(--primary-dark);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .feature-tag::before {
+            content: '✓';
+            color: var(--primary-light);
+            font-weight: bold;
+        }
+
+        .btn-whatsapp {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: #25d366;
+            color: var(--white);
+            text-align: center;
+            text-decoration: none;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 1.05em;
+            margin-bottom: 12px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-whatsapp:hover {
+            background: #128c7e;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-details {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: #f5f5f5;
+            color: var(--text);
+            text-align: center;
+            text-decoration: none;
+            border-radius: 14px;
+            border: 2px solid #e8e8e8;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-details:hover {
+            background: var(--primary-light);
+            color: var(--white);
+            border-color: var(--primary-light);
+        }
+
+        /* ===== LOADING ===== */
+        .loading {
+            text-align: center;
+            padding: 60px;
+            font-size: 1.2em;
+            color: var(--text-light);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px;
+            grid-column: 1 / -1;
+        }
+
+        .no-results i {
+            font-size: 4em;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        .footer p {
+            opacity: 0.8;
+            font-size: 0.95em;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2em; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .farms-grid { grid-template-columns: 1fr; }
+            .search-container { flex-direction: column; }
+            .search-box, select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero -->
+    <div class="hero">
+        <h1>🍃 مزارع للإيجار اليومي</h1>
+        <p>استمتع بأجمل المزارع والشاليهات للإيجار اليومي في الأردن</p>
+    </div>
+
+    <!-- Search -->
+    <div class="search-wrapper">
+        <div class="search-container">
+            <button class="filter-btn" onclick="toggleFilters()">
+                <i class="fas fa-filter"></i> تصفية
+            </button>
+            <select id="regionFilter" onchange="filterFarms()">
+                <option value="">جميع المناطق</option>
+                <option value="العقبة">العقبة</option>
+                <option value="البحر الميت">البحر الميت</option>
+                <option value="عمان">عمان</option>
+                <option value="الزرقاء">الزرقاء</option>
+                <option value="إربد">إربد</option>
+                <option value="جرش">جرش</option>
+                <option value="عجلون">عجلون</option>
+                <option value="مادبا">مادبا</option>
+                <option value="الكرك">الكرك</option>
+                <option value="الطفيلة">الطفيلة</option>
+                <option value="معان">معان</option>
+            </select>
+            <select id="priceFilter" onchange="filterFarms()">
+                <option value="">جميع الأسعار</option>
+                <option value="0-50">أقل من 50 دينار</option>
+                <option value="50-100">50 - 100 دينار</option>
+                <option value="100-200">100 - 200 دينار</option>
+                <option value="200+">أكثر من 200 دينار</option>
+            </select>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="ابحث عن مزرعة أو شاليه..." onkeyup="filterFarms()">
+            </div>
+        </div>
+    </div>
+
+    <!-- Tags -->
+    <div class="tags-section">
+        <div class="tags">
+            <span class="tag" onclick="toggleTag(this, 'barbecue')"><i class="fas fa-fire"></i> شواية</span>
+            <span class="tag" onclick="toggleTag(this, 'night')"><i class="fas fa-moon"></i> مبيت</span>
+            <span class="tag" onclick="toggleTag(this, 'children')"><i class="fas fa-child"></i> ملعب أطفال</span>
+            <span class="tag" onclick="toggleTag(this, 'wifi')"><i class="fas fa-wifi"></i> واي فاي</span>
+            <span class="tag" onclick="toggleTag(this, 'pool')"><i class="fas fa-swimming-pool"></i> مسبح</span>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-section">
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">رضا العملاء</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">خدمة الحجز</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="regionCount">12</div>
+                <div class="stat-label">منطقة مغطاة</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="farmCount">0</div>
+                <div class="stat-label">مكان متاح</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Farms -->
+    <div class="farms-section">
+        <div class="section-header">
+            <h2>جميع الأماكن</h2>
+            <p>اختر المكان المناسب واحجزه مباشرة عبر الواتساب</p>
+        </div>
+        <div class="farms-grid" id="farmsContainer">
+            <div class="loading">
+                <i class="fas fa-spinner fa-spin"></i> جاري تحميل المزارع...
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>© 2026 مزارع للإيجار اليومي - جميع الحقوق محفوظة</p>
+    </div>
+
+<script>
+// ===== DATA =====
+let allFarms = [];
+let activeTags = [];
+// البيانات مباشرة داخل الكود
+allFarms = [
+    {
+        id: 1,
+        name: "شاليه نايا",
+        location: "البحر الميت",
+        region: "العقبة",
+        price_day: 100,
+        price_night: 70,
+        price_fri_day: 150,
+        price_fri_night: 100,
+        price_sat_day: 100,
+        price_sat_night: 80,
+        main_image: "images/farm1/main.jpg",
+        gallery: [
+            "images/farm1/1.jpg","images/farm1/2.jpg","images/farm1/3.jpg",
+            "images/farm1/4.jpg","images/farm1/5.jpg","images/farm1/6.jpg",
+            "images/farm1/7.jpg","images/farm1/8.jpg","images/farm1/9.jpg",
+            "images/farm1/10.jpg","images/farm1/11.jpg","images/farm1/12.jpg",
+            "images/farm1/13.jpg","images/farm1/14.jpg","images/farm1/15.jpg",
+            "images/farm1/16.jpg","images/farm1/17.jpg","images/farm1/18.jpg",
+            "images/farm1/19.jpg","images/farm1/20.jpg"
+        ],
+        features: ["مسبح خاص","3 غرف نوم مكيفة","مطبخ متكامل","مسبح كبير مغطى","طاولة تنس","مقاعد نان ومعلقة","ألعاب أطفال","شواية","واي فاي","موقف سيارات"],
+        whatsapp: "962791234567",
+        description: "شاليه فاخر في البحر الميت يتميز بإطلالة رائعة ومسبح خاص. يحتوي على 3 غرف نوم مكيفة ومطبخ متكامل ومسبح كبير مغطى. مناسب للعائلات والمجموعات. يوفر خصوصية تامة وأجواء هادئة للاسترخاء.",
+        capacity: "10-20 أشخاص",
+        has_pool: true,
+        has_wifi: true,
+        has_children_games: true,
+        has_barbecue: true
+    },
+    {
+        id: 2,
+        name: "مزرعة المهرة",
+        location: "بيرين",
+        region: "عمان",
+        price_day: 120,
+        price_night: 80,
+        price_fri_day: 180,
+        price_fri_night: 120,
+        price_sat_day: 150,
+        price_sat_night: 100,
+        main_image: "images/farm2/main.jpg",
+        gallery: [
+            "images/farm2/1.jpg","images/farm2/2.jpg","images/farm2/3.jpg",
+            "images/farm2/4.jpg","images/farm2/5.jpg","images/farm2/6.jpg",
+            "images/farm2/7.jpg","images/farm2/8.jpg","images/farm2/9.jpg",
+            "images/farm2/10.jpg","images/farm2/11.jpg","images/farm2/12.jpg",
+            "images/farm2/13.jpg","images/farm2/14.jpg","images/farm2/15.jpg",
+            "images/farm2/16.jpg","images/farm2/17.jpg","images/farm2/18.jpg",
+            "images/farm2/19.jpg","images/farm2/20.jpg"
+        ],
+        features: ["فيلا طابقين مكيفة","مسيحين (كبار + أطفال)","جلسات خارجية","ألعاب أطفال","شواية","خصوصية تامة","مطبخ مجهز","حديقة واسعة","بركة ماء","إنترنت"],
+        whatsapp: "962792345678",
+        description: "مزرعة المهرة في بيرين - منطقة صروت على بعد 20 دقيقة من إشارات شفا بدران. فيلا طابقين مكيفة مع مسيحين للكبار والأطفال. جلسات خارجية وألعاب أطفال وشواة وخصوصية تامة. مكان مثالي للعائلات والمجموعات الكبيرة.",
+        capacity: "15-25 أشخاص",
+        has_pool: true,
+        has_wifi: true,
+        has_children_games: true,
+        has_barbecue: true
+    }
+];
+
+document.getElementById('farmCount').textContent = allFarms.length;
+renderFarms(allFarms);
+// Render farms
+function renderFarms(farms) {
+    const container = document.getElementById('farmsContainer');
+
+    if (farms.length === 0) {
+        container.innerHTML = `
+            <div class="no-results">
+                <i class="fas fa-search"></i>
+                <h3>لا توجد نتائج مطابقة</h3>
+                <p>جرب تغيير معايير البحث</p>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = farms.map(farm => `
+        <div class="farm-card" data-id="${farm.id}">
+            <div class="farm-image-wrapper">
+                <img src="${farm.main_image}" class="farm-image" alt="${farm.name}" loading="lazy">
+                <span class="location-badge">${farm.location}</span>
+                <span class="price-tag">ابتداءً من ${farm.price_day} د.أ/يوم</span>
+            </div>
+            <div class="farm-content">
+                <h3 class="farm-title">${farm.name}</h3>
+                <p class="farm-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    ${farm.location} - ${farm.region}
+                </p>
+                <div class="farm-features">
+                    ${farm.features.slice(0, 6).map(f => `<span class="feature-tag">${f}</span>`).join('')}
+                </div>
+                <a href="https://wa.me/${farm.whatsapp}?text=مرحباً، أرغب بحجز ${farm.name} للتاريخ: [اكتب التاريخ هنا]" 
+                   class="btn-whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i> احجز عبر الواتساب
+                </a>
+                <a href="farm.html?id=${farm.id}" class="btn-details">
+                    <i class="fas fa-info-circle"></i> التفاصيل
+                </a>
+            </div>
+        </div>
+    `).join('');
+}
+
+// Filter farms
+function filterFarms() {
+    const region = document.getElementById('regionFilter').value;
+    const priceRange = document.getElementById('priceFilter').value;
+    const search = document.getElementById('searchInput').value.toLowerCase();
+
+    let filtered = allFarms.filter(farm => {
+        if (region && farm.region !== region && farm.location !== region) return false;
+
+        if (priceRange) {
+            const price = farm.price_day;
+            if (priceRange === '0-50' && price >= 50) return false;
+            if (priceRange === '50-100' && (price < 50 || price > 100)) return false;
+            if (priceRange === '100-200' && (price < 100 || price > 200)) return false;
+            if (priceRange === '200+' && price < 200) return false;
+        }
+
+        if (search && !farm.name.includes(search) && !farm.location.includes(search)) return false;
+
+        if (activeTags.length > 0) {
+            if (activeTags.includes('pool') && !farm.has_pool) return false;
+            if (activeTags.includes('wifi') && !farm.has_wifi) return false;
+            if (activeTags.includes('children') && !farm.has_children_games) return false;
+            if (activeTags.includes('barbecue') && !farm.has_barbecue) return false;
+        }
+
+        return true;
+    });
+
+    renderFarms(filtered);
+}
+
+// Toggle tag
+function toggleTag(element, tag) {
+    element.classList.toggle('active');
+    if (activeTags.includes(tag)) {
+        activeTags = activeTags.filter(t => t !== tag);
+    } else {
+        activeTags.push(tag);
+    }
+    filterFarms();
+}
+
+// Toggle filters (mobile)
+function toggleFilters() {
+    const filters = document.querySelectorAll('select');
+    filters.forEach(f => f.style.display = f.style.display === 'none' ? 'block' : 'none');
+}
+</script>
+</body>
+</html>

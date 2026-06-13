@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المزرعة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        :root {
+            --primary: #1a5f4a;
+            --primary-light: #2d8a6e;
+            --primary-dark: #134a3a;
+            --accent: #e8f5f0;
+            --text: #333;
+            --text-light: #666;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        body {
+            background: #f8faf9;
+            color: var(--text);
+        }
+
+        /* Header */
+        .header {
+            background: var(--white);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .back-btn {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Main Image */
+        .main-image-section {
+            position: relative;
+            height: 450px;
+            overflow: hidden;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            padding: 40px 20px 20px;
+            color: var(--white);
+        }
+
+        .image-overlay h1 {
+            font-size: 2.5em;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .image-overlay .location {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1em;
+        }
+
+        /* Gallery */
+        .gallery-section {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Content Grid */
+        .content-grid {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 40px;
+        }
+
+        /* Info Section */
+        .info-section h2 {
+            font-size: 1.5em;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .description {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .feature-item {
+            background: var(--white);
+            padding: 15px 20px;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .feature-item i {
+            color: var(--primary-light);
+            font-size: 1.2em;
+            width: 30px;
+        }
+
+        .feature-item span {
+            font-weight: 600;
+        }
+
+        /* Booking Card */
+        .booking-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 100px;
+        }
+
+        .booking-card h3 {
+            font-size: 1.3em;
+            color: var(--primary-dark);
+            margin-bottom: 25px;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .price-row:last-child {
+            border-bottom: none;
+        }
+
+        .price-row.weekend {
+            background: #fff8f0;
+            margin: 0 -15px;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .price-label {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .price-value {
+            font-weight: 800;
+            color: var(--primary-dark);
+            font-size: 1.1em;
+        }
+
+        .price-value.weekend-price {
+            color: #e67e22;
+        }
+
+        .btn-whatsapp-large {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: #25d366;
+            color: var(--white);
+            text-align: center;
+            text-decoration: none;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 1.1em;
+            margin-top: 25px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-whatsapp-large:hover {
+            background: #128c7e;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-call {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: #f0f0f0;
+            color: var(--text);
+            text-align: center;
+            text-decoration: none;
+            border-radius: 16px;
+            font-weight: 700;
+            margin-top: 12px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-call:hover {
+            background: var(--primary-light);
+            color: var(--white);
+            border-color: var(--primary-light);
+        }
+
+        /* Capacity */
+        .capacity-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--accent);
+            padding: 12px 25px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .main-image-section {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <a href="index.html" class="logo">🍃 مزارع للإيجار اليومي</a>
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-right"></i> العودة للرئيسية
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Image -->
+    <div class="main-image-section">
+        <img src="" class="main-image" id="mainImage" alt="المزرعة">
+        <div class="image-overlay">
+            <h1 id="farmName">اسم المزرعة</h1>
+            <div class="location">
+                <i class="fas fa-map-marker-alt"></i>
+                <span id="farmLocation">الموقع</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery -->
+    <div class="gallery-section">
+        <div class="gallery" id="gallery"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="content-grid">
+        <div class="info-section">
+            <div class="capacity-badge">
+                <i class="fas fa-users"></i>
+                <span id="capacity">السعة</span>
+            </div>
+
+            <h2>وصف المزرعة</h2>
+            <div class="description" id="description"></div>
+
+            <h2>الخدمات والمرافق</h2>
+            <div class="features-grid" id="featuresList"></div>
+
+            <h2>معلومات المزرعة</h2>
+            <div class="features-grid" id="infoList"></div>
+        </div>
+
+        <div class="booking-section">
+            <div class="booking-card">
+                <h3>💰 أسعار الحجز</h3>
+
+                <div class="price-row">
+                    <span class="price-label">الأحد - الخميس (نهاراً)</span>
+                    <span class="price-value" id="priceDay">70 د.أ</span>
+                </div>
+                <div class="price-row">
+                    <span class="price-label">الأحد - الخميس (ليلاً)</span>
+                    <span class="price-value" id="priceNight">50 د.أ</span>
+                </div>
+                <div class="price-row weekend">
+                    <span class="price-label">الجمعة (نهاراً)</span>
+                    <span class="price-value weekend-price" id="priceFriDay">150 د.أ</span>
+                </div>
+                <div class="price-row weekend">
+                    <span class="price-label">الجمعة (ليلاً)</span>
+                    <span class="price-value weekend-price" id="priceFriNight">100 د.أ</span>
+                </div>
+                <div class="price-row weekend">
+                    <span class="price-label">السبت (نهاراً)</span>
+                    <span class="price-value weekend-price" id="priceSatDay">100 د.أ</span>
+                </div>
+                <div class="price-row weekend">
+                    <span class="price-label">السبت (ليلاً)</span>
+                    <span class="price-value weekend-price" id="priceSatNight">80 د.أ</span>
+                </div>
+
+                <a href="#" class="btn-whatsapp-large" id="whatsappBtn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> احجز الآن عبر الواتساب
+                </a>
+                <a href="#" class="btn-call" id="callBtn">
+                    <i class="fas fa-phone"></i> اتصل بنا
+                </a>
+            </div>
+        </div>
+    </div>
+
+<script>
+// Get farm ID from URL
+const urlParams = new URLSearchParams(window.location.search);
+const farmId = parseInt(urlParams.get('id'));
+
+// Load data
+fetch('data/farms.json')
+    .then(res => res.json())
+    .then(data => {
+        const farm = data.farms.find(f => f.id === farmId);
+        if (!farm) {
+            document.body.innerHTML = '<div style="text-align:center; padding:100px;"><h1>المزرعة غير موجودة</h1><a href="index.html">العودة للرئيسية</a></div>';
+            return;
+        }
+        renderFarm(farm);
+    });
+
+function renderFarm(farm) {
+    // Main info
+    document.getElementById('farmName').textContent = farm.name;
+    document.getElementById('farmLocation').textContent = farm.location + ' - ' + farm.region;
+    document.getElementById('mainImage').src = farm.main_image;
+    document.getElementById('capacity').textContent = farm.capacity;
+    document.getElementById('description').textContent = farm.description;
+
+    // Prices
+    document.getElementById('priceDay').textContent = farm.price_day + ' د.أ';
+    document.getElementById('priceNight').textContent = farm.price_night + ' د.أ';
+    document.getElementById('priceFriDay').textContent = farm.price_fri_day + ' د.أ';
+    document.getElementById('priceFriNight').textContent = farm.price_fri_night + ' د.أ';
+    document.getElementById('priceSatDay').textContent = farm.price_sat_day + ' د.أ';
+    document.getElementById('priceSatNight').textContent = farm.price_sat_night + ' د.أ';
+
+    // Gallery (20 images)
+    const gallery = document.getElementById('gallery');
+    const images = farm.gallery || [];
+    gallery.innerHTML = images.map(img => `
+        <img src="${img}" alt="صورة من المزرعة" loading="lazy" onclick="window.open(this.src)">
+    `).join('');
+
+    // Features
+    const featuresList = document.getElementById('featuresList');
+    const featureIcons = {
+        'مسبح': 'fa-swimming-pool',
+        'غرف': 'fa-bed',
+        'مطبخ': 'fa-utensils',
+        'شواية': 'fa-fire',
+        'واي فاي': 'fa-wifi',
+        'أطفال': 'fa-child',
+        'تنس': 'fa-table-tennis',
+        'حديقة': 'fa-tree',
+        'موقف': 'fa-car',
+        'مكيف': 'fa-snowflake'
+    };
+
+    featuresList.innerHTML = farm.features.map(f => {
+        let icon = 'fa-check-circle';
+        for (let key in featureIcons) {
+            if (f.includes(key)) icon = featureIcons[key];
+        }
+        return `
+            <div class="feature-item">
+                <i class="fas ${icon}"></i>
+                <span>${f}</span>
+            </div>
+        `;
+    }).join('');
+
+    // Info
+    const infoList = document.getElementById('infoList');
+    const infoItems = [
+        { icon: 'fa-map-marker-alt', text: farm.location },
+        { icon: 'fa-users', text: farm.capacity },
+        { icon: 'fa-check-circle', text: farm.has_pool ? 'مسبح متاح' : 'بدون مسبح' },
+        { icon: 'fa-wifi', text: farm.has_wifi ? 'واي فاي مجاني' : 'بدون واي فاي' },
+        { icon: 'fa-child', text: farm.has_children_games ? 'ألعاب أطفال' : 'بدون ألعاب أطفال' },
+        { icon: 'fa-fire', text: farm.has_barbecue ? 'منطقة شواء' : 'بدون شواء' }
+    ];
+
+    infoList.innerHTML = infoItems.map(item => `
+        <div class="feature-item">
+            <i class="fas ${item.icon}"></i>
+            <span>${item.text}</span>
+        </div>
+    `).join('');
+
+    // WhatsApp link
+    const message = 'مرحباً، أرغب بحجز ' + farm.name + ' للتاريخ: [اكتب التاريخ هنا]';
+    document.getElementById('whatsappBtn').href = 'https://wa.me/' + farm.whatsapp + '?text=' + encodeURIComponent(message);
+    document.getElementById('callBtn').href = 'tel:' + farm.whatsapp;
+}
+</script>
+</body>
+</html>
